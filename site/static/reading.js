@@ -13,8 +13,9 @@
   }
   const ta = document.documentElement.lang === "ta"
   const local = ["localhost", "127.0.0.1"].includes(location.hostname)
+  const enabled = main.dataset.giscus === "enabled"
   const live =
-    main.dataset.giscus === "enabled" &&
+    enabled &&
     ["https://aadharsh.dev", "https://www.aadharsh.dev"].includes(location.origin)
   const garden = main.classList.contains("garden")
   if (reading && !garden) {
@@ -40,7 +41,7 @@
       if (h.tagName === "H3") contents.lastChild.classList.add("subsection")
     })
 
-    if (local || live) jump(contents, ta ? "கருத்துகள்" : "Discussion", "discussion")
+    if (enabled && (local || live)) jump(contents, ta ? "கருத்துகள்" : "Discussion", "discussion")
     const items = [...contents.querySelectorAll("a")]
     const targets = items.map((a) => a.getAttribute("href").slice(1))
     let selected
@@ -854,8 +855,8 @@
     }
     slider.oninput()
   }
-  if (!reading || garden || !(local || live)) return
-  const discussion = add(main, "section")
+  if (!reading || !enabled || !(local || live)) return
+  const discussion = add(garden ? main.querySelector("article") : main, "section")
   discussion.id = "discussion"
   add(discussion, "h2", ta ? "கருத்துகள்" : "Discussion")
   if (live) {
