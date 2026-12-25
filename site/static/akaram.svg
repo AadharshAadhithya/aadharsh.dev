@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 84">
+  <style>
+    svg { fill: #313231 }
+    @media (prefers-color-scheme: dark) { svg { fill: #efefec } }
+  </style>
+  <title>அ</title>
+  <g transform="rotate(-5 50 42) skewX(-7) translate(5 0)">
+    <path fill-rule="evenodd" d="M47 14
+      C56 28 45 40 34 36 C20 31 27 10 43 9
+      C64 7 77 25 71 44 C65 68 31 78 11 63
+      C1 55 4 42 17 41 Q51 40 85 43
+      Q90 44 85 46 C66 46 31 45 18 47
+      C8 48 12 57 22 61 C40 68 62 57 65 40
+      C68 27 60 15 47 14 Z
+      M40 15 C31 16 29 30 37 31 C46 33 49 15 40 15 Z"/>
+    <path d="M85 13 C86 8 92 8 92 13 C90 30 86 51 88 69
+      Q88 76 83 72 C79 62 83 28 85 13 Z"/>
+  </g>
+</svg>
